@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгоритм Меркле-Хеллмана (Шифрування Рюкзака)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Алгоритм Меркле-Хеллмана</h1>
+        <p>Шифрування на основі задачі рюкзака</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="keygen">Генерація ключів</button>
+        <button class="tab" data-tab="encrypt">Шифрування</button>
+        <button class="tab" data-tab="decrypt">Розшифрування</button>
+    </div>
+
+    <!-- Key Generation Tab -->
+    <div class="tab-content active" id="keygen">
+        <div class="card">
+            <h3 style="margin-bottom: var(--space-16);">Генерація ключів</h3>
+
+            <div class="form-group">
+                <label class="form-label">Суперзростаюча послідовність B (через кому)</label>
+                <input type="text" class="form-control" id="sequenceInput" value="1, 3, 6, 13, 27, 52"
+                       placeholder="Наприклад: 1, 3, 6, 13, 27, 52">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Параметр m (має бути більшим за суму елементів B)</label>
+                <input type="number" class="form-control" id="mInput" value="150" placeholder="Наприклад: 150">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Параметр t (має бути взаємно простим з m)</label>
+                <input type="number" class="form-control" id="tInput" value="7" placeholder="Наприклад: 7">
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--primary" onclick="generateKeys()">Генерувати ключі</button>
+                <button class="btn btn--secondary" onclick="loadExample()">Завантажити приклад</button>
+            </div>
+
+            <div id="keygenResult"></div>
+        </div>
+    </div>
+
+    <!-- Encryption Tab -->
+    <div class="tab-content" id="encrypt">
+        <div class="card">
+            <h3 style="margin-bottom: var(--space-16);">Шифрування повідомлення</h3>
+
+            <div class="form-group">
+                <label class="form-label">Повідомлення для шифрування</label>
+                <textarea class="form-control" id="messageInput"
+                          placeholder="Введіть текст для шифрування">Hello</textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Публічний ключ A (через кому)</label>
+                <input type="text" class="form-control" id="publicKeyInput"
+                       placeholder="Буде згенеровано після створення ключів">
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--primary" onclick="encryptMessage()">Зашифрувати</button>
+            </div>
+
+            <div id="encryptResult"></div>
+        </div>
+    </div>
+
+    <!-- Decryption Tab -->
+    <div class="tab-content" id="decrypt">
+        <div class="card">
+            <h3 style="margin-bottom: var(--space-16);">Розшифрування повідомлення</h3>
+
+            <div class="form-group">
+                <label class="form-label">Шифротекст (числа через кому)</label>
+                <input type="text" class="form-control" id="ciphertextInput" placeholder="Наприклад: 183, 220, 95">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Закритий ключ B (через кому)</label>
+                <input type="text" class="form-control" id="privateKeyInput"
+                       placeholder="Буде згенеровано після створення ключів">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Параметр m</label>
+                <input type="number" class="form-control" id="mDecryptInput" placeholder="Наприклад: 150">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Параметр t</label>
+                <input type="number" class="form-control" id="tDecryptInput" placeholder="Наприклад: 7">
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn--primary" onclick="decryptMessage()">Розшифрувати</button>
+            </div>
+
+            <div id="decryptResult"></div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
